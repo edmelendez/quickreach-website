@@ -267,6 +267,28 @@
   .app .avail { margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--border); font-size: var(--step--1); font-weight: 800; color: var(--text-soft); }
   @media (max-width: 860px) { .apps { grid-template-columns: 1fr; } }
 
+
+  /* ---------- Pricing ---------- */
+  .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+  .plan { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 28px; padding: 28px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .plan.best { border: 2px solid var(--tab-on); }
+  .plan-badge { position: absolute; top: -15px; left: 24px; background: var(--tab-on); color: #fff; font-size: 14px; font-weight: 900; padding: 4px 14px; border-radius: 999px; }
+  .plan h3 { font-size: 1.5rem; line-height: 1.15; }
+  .plan .tag { margin-top: -4px; align-self: flex-start; }
+  .plan-for { margin: -6px 0 0; color: var(--text-soft); }
+  .plan-price { margin: 4px 0 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+  .plan-price b { font-size: clamp(2.6rem, 6vw, 3.4rem); font-weight: 900; line-height: 1; letter-spacing: -.02em; }
+  .plan-price span { font-size: var(--step-1); font-weight: 800; color: var(--text-soft); }
+  .plan-box { background: var(--surface-2); border-radius: 16px; padding: 14px 18px; display: grid; gap: 2px; }
+  .plan-box b { font-size: var(--step-1); font-weight: 900; }
+  .plan-box span { color: var(--text-soft); font-size: 15.5px; }
+  .plus-head { margin: 0; font-weight: 900; }
+  .plus { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .plus li { display: grid; grid-template-columns: 16px 1fr; gap: 12px; align-items: start; }
+  .plus li::before { content: "+"; font-size: 1.4rem; font-weight: 700; line-height: 1.05; }
+  .plan-note { margin: 24px auto 0; max-width: 70ch; text-align: center; color: var(--text-soft); font-size: var(--step--1); font-weight: 700; }
+  @media (max-width: 900px) { .plans { grid-template-columns: 1fr; gap: 32px; max-width: 560px; margin-inline: auto; } }
+
   /* ---------- Alternate band ---------- */
   .alt { background: var(--surface); border-block: 1px solid var(--border); }
 
@@ -425,6 +447,7 @@
     <nav class="nav" aria-label="Page sections" data-i18n-attr="aria-label:a_nav">
       <a data-i18n="nav_apps" href="#apps">Apps</a>
       <a data-i18n="nav_features" href="#features" class="hide-sm">Features</a>
+      <a data-i18n="nav_price" href="#pricing" class="hide-sm">Pricing</a>
       <a data-i18n="nav_new" href="#latest" class="hide-sm">What's new</a>
       <a data-i18n="nav_support" href="#support">Support</a>
       <label class="lang">
@@ -628,6 +651,56 @@
   </section>
 
 
+
+  <section id="pricing" aria-labelledby="price-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span data-i18n="pr_eb" class="eyebrow">Pricing</span>
+        <h2 data-i18n="pr_h2" id="price-title">Simple pricing. No surprises.</h2>
+        <p data-i18n="pr_lead" class="lead">Both apps start with a 7-day free trial. QUICKREACH and QUICKREACH KIDS cost the same.</p>
+      </div>
+      <div class="plans">
+        <article class="plan" aria-labelledby="plan-m">
+          <h3 data-i18n="pr_m" id="plan-m">Monthly</h3>
+          <p data-i18n="pr_m_for" class="plan-for">Pay month by month.</p>
+          <p class="plan-price"><b data-i18n="pr_m_price">$2.99</b><span data-i18n="pr_per_m">/ month</span></p>
+          <div class="plan-box"><b data-i18n="pr_trial">7-day free trial</b><span data-i18n="pr_m_box">Then billed every month</span></div>
+          <ul class="plus">
+            <li data-i18n="pr_c1">The Call Button and a help text with your location</li>
+            <li data-i18n="pr_c2">Health ID</li>
+            <li data-i18n="pr_c3">Apple Watch and widgets</li>
+            <li data-i18n="pr_c4">PIN-protected settings</li>
+            <li data-i18n="pr_c5">8 languages</li>
+            <li data-i18n="pr_c6">No ads, no accounts, no tracking</li>
+          </ul>
+        </article>
+        <article class="plan best" aria-labelledby="plan-y">
+          <span data-i18n="pr_best" class="plan-badge">Best value</span>
+          <h3 data-i18n="pr_y" id="plan-y">Yearly</h3>
+          <p data-i18n="pr_y_for" class="plan-for">One payment a year.</p>
+          <p class="plan-price"><b data-i18n="pr_y_price">$30</b><span data-i18n="pr_per_y">/ year</span></p>
+          <div class="plan-box"><b data-i18n="pr_trial">7-day free trial</b><span data-i18n="pr_y_box">About $2.50 a month. Save $5.88 a year.</span></div>
+          <p data-i18n="pr_plus" class="plus-head">Everything in Monthly, plus:</p>
+          <ul class="plus">
+            <li data-i18n="pr_y1">The lowest price per month</li>
+            <li data-i18n="pr_y2">Pay once a year, not every month</li>
+          </ul>
+        </article>
+        <article class="plan" aria-labelledby="plan-g">
+          <h3 data-i18n="pr_g" id="plan-g">Group Calling (Premium)</h3>
+          <span class="tag" data-i18n="pr_g_tag">QUICKREACH only</span>
+          <p data-i18n="pr_g_for" class="plan-for">Reach more of your people.</p>
+          <p class="plan-price"><b data-i18n="pr_g_price">$3.99</b><span data-i18n="pr_once">paid once</span></p>
+          <div class="plan-box"><b data-i18n="pr_g_box">Optional add-on</b><span data-i18n="pr_g_box2">Buy it in the app. Yours to keep.</span></div>
+          <ul class="plus">
+            <li data-i18n="pr_g1">5 more backup contacts</li>
+            <li data-i18n="pr_g2">7 people in all on the Call Button</li>
+          </ul>
+        </article>
+      </div>
+      <p data-i18n="pr_note" class="plan-note">Prices in US dollars; they may differ by country. Each app is its own subscription. Cancel anytime in the App Store or Google Play. QUICKREACH KIDS has no in-app purchases.</p>
+    </div>
+  </section>
 
   <section id="cta" class="cta-ad" aria-labelledby="cta-title">
     <div class="wrap">
@@ -847,6 +920,41 @@
   "f12p": "Los mensajes de ayuda, de ubicación y de ESTOY BIEN incluyen el nivel de batería, para saber si el teléfono está por apagarse.",
   "both": "Ambas apps",
   "speak": "Ambas apps hablan",
+  "nav_price": "Precios",
+  "pr_eb": "Precios",
+  "pr_h2": "Precios simples. Sin sorpresas.",
+  "pr_lead": "Ambas apps empiezan con una prueba gratuita de 7 días. QUICKREACH y QUICKREACH KIDS cuestan lo mismo.",
+  "pr_m": "Mensual",
+  "pr_m_for": "Pague mes a mes.",
+  "pr_m_price": "$2.99",
+  "pr_per_m": "/ mes",
+  "pr_trial": "Prueba gratuita de 7 días",
+  "pr_m_box": "Después se cobra cada mes",
+  "pr_c1": "El Botón de Llamada y un mensaje de ayuda con su ubicación",
+  "pr_c2": "ID de Salud",
+  "pr_c3": "Apple Watch y widgets",
+  "pr_c4": "Ajustes protegidos con PIN",
+  "pr_c5": "8 idiomas",
+  "pr_c6": "Sin anuncios, sin cuentas, sin rastreo",
+  "pr_best": "Mejor precio",
+  "pr_y": "Anual",
+  "pr_y_for": "Un solo pago al año.",
+  "pr_y_price": "$30",
+  "pr_per_y": "/ año",
+  "pr_y_box": "Unos $2.50 al mes. Ahorre $5.88 al año.",
+  "pr_plus": "Todo lo del plan mensual, y además:",
+  "pr_y1": "El precio más bajo por mes",
+  "pr_y2": "Pague una vez al año, no cada mes",
+  "pr_g": "Llamada grupal (Premium)",
+  "pr_g_tag": "Solo QUICKREACH",
+  "pr_g_for": "Contacte a más personas.",
+  "pr_g_price": "$3.99",
+  "pr_once": "pago único",
+  "pr_g_box": "Complemento opcional",
+  "pr_g_box2": "Se compra en la app. Es suyo para siempre.",
+  "pr_g1": "5 contactos de respaldo más",
+  "pr_g2": "7 personas en total en el Botón de Llamada",
+  "pr_note": "Precios en dólares estadounidenses; pueden variar según el país. Cada app es una suscripción aparte. Cancele cuando quiera en el App Store o Google Play. QUICKREACH KIDS no tiene compras dentro de la app.",
   "new_eb": "Últimas versiones",
   "new_lead": "Mejoras recientes en cada app.",
   "priv_eb": "Privacidad",
@@ -988,6 +1096,41 @@
   "f12p": "Les SMS d'aide, de position et JE SUIS ARRIVÉ indiquent le niveau de batterie, pour savoir si le téléphone va bientôt s'éteindre.",
   "both": "Les deux applications",
   "speak": "Les deux applications parlent",
+  "nav_price": "Tarifs",
+  "pr_eb": "Tarifs",
+  "pr_h2": "Des tarifs simples. Sans surprise.",
+  "pr_lead": "Les deux applications commencent par un essai gratuit de 7 jours. QUICKREACH et QUICKREACH KIDS coûtent le même prix.",
+  "pr_m": "Mensuel",
+  "pr_m_for": "Payez mois par mois.",
+  "pr_m_price": "2,99 $",
+  "pr_per_m": "/ mois",
+  "pr_trial": "Essai gratuit de 7 jours",
+  "pr_m_box": "Puis facturé chaque mois",
+  "pr_c1": "Le Bouton d'appel et un SMS d'aide avec votre position",
+  "pr_c2": "ID Santé",
+  "pr_c3": "Apple Watch et widgets",
+  "pr_c4": "Réglages protégés par code PIN",
+  "pr_c5": "8 langues",
+  "pr_c6": "Ni publicité, ni compte, ni pistage",
+  "pr_best": "Meilleur prix",
+  "pr_y": "Annuel",
+  "pr_y_for": "Un seul paiement par an.",
+  "pr_y_price": "30 $",
+  "pr_per_y": "/ an",
+  "pr_y_box": "Environ 2,50 $ par mois. Économisez 5,88 $ par an.",
+  "pr_plus": "Tout le forfait mensuel, plus :",
+  "pr_y1": "Le prix mensuel le plus bas",
+  "pr_y2": "Un paiement par an, pas chaque mois",
+  "pr_g": "Appel de groupe (Premium)",
+  "pr_g_tag": "QUICKREACH uniquement",
+  "pr_g_for": "Joignez plus de proches.",
+  "pr_g_price": "3,99 $",
+  "pr_once": "payé une fois",
+  "pr_g_box": "Option facultative",
+  "pr_g_box2": "À acheter dans l'application. Acquis pour toujours.",
+  "pr_g1": "5 contacts de secours en plus",
+  "pr_g2": "7 personnes au total sur le Bouton d'appel",
+  "pr_note": "Prix en dollars américains ; ils peuvent varier selon le pays. Chaque application est un abonnement distinct. Résiliez à tout moment dans l'App Store ou Google Play. QUICKREACH KIDS n'a aucun achat intégré.",
   "new_eb": "Dernières versions",
   "new_lead": "Les dernières améliorations de chaque application.",
   "priv_eb": "Confidentialité",
@@ -1129,6 +1272,41 @@
   "f12p": "Hilfe-, Standort- und ICH BIN DA-SMS enthalten den Akkustand, damit Sie wissen, ob das Handy bald ausgeht.",
   "both": "Beide Apps",
   "speak": "Beide Apps sprechen",
+  "nav_price": "Preise",
+  "pr_eb": "Preise",
+  "pr_h2": "Einfache Preise. Keine Überraschungen.",
+  "pr_lead": "Beide Apps starten mit 7 Tagen kostenlosem Testen. QUICKREACH und QUICKREACH KIDS kosten gleich viel.",
+  "pr_m": "Monatlich",
+  "pr_m_for": "Monat für Monat zahlen.",
+  "pr_m_price": "2,99 $",
+  "pr_per_m": "/ Monat",
+  "pr_trial": "7 Tage kostenlos testen",
+  "pr_m_box": "Danach monatliche Abrechnung",
+  "pr_c1": "Die Anruftaste und eine Hilfe-SMS mit Ihrem Standort",
+  "pr_c2": "Health-ID",
+  "pr_c3": "Apple Watch und Widgets",
+  "pr_c4": "Einstellungen mit PIN geschützt",
+  "pr_c5": "8 Sprachen",
+  "pr_c6": "Keine Werbung, keine Konten, kein Tracking",
+  "pr_best": "Bester Preis",
+  "pr_y": "Jährlich",
+  "pr_y_for": "Eine Zahlung im Jahr.",
+  "pr_y_price": "30 $",
+  "pr_per_y": "/ Jahr",
+  "pr_y_box": "Etwa 2,50 $ im Monat. Sparen Sie 5,88 $ im Jahr.",
+  "pr_plus": "Alles aus Monatlich, dazu:",
+  "pr_y1": "Der niedrigste Preis pro Monat",
+  "pr_y2": "Einmal im Jahr zahlen, nicht jeden Monat",
+  "pr_g": "Gruppenanruf (Premium)",
+  "pr_g_tag": "Nur QUICKREACH",
+  "pr_g_for": "Mehr Menschen erreichen.",
+  "pr_g_price": "3,99 $",
+  "pr_once": "einmalig",
+  "pr_g_box": "Optionale Erweiterung",
+  "pr_g_box2": "In der App kaufen. Gehört Ihnen für immer.",
+  "pr_g1": "5 weitere Ersatzkontakte",
+  "pr_g2": "Insgesamt 7 Personen auf der Anruftaste",
+  "pr_note": "Preise in US-Dollar; sie können je nach Land abweichen. Jede App ist ein eigenes Abo. Jederzeit im App Store oder bei Google Play kündbar. QUICKREACH KIDS hat keine In-App-Käufe.",
   "new_eb": "Neueste Builds",
   "new_lead": "Aktuelle Verbesserungen in jeder App.",
   "priv_eb": "Datenschutz",
@@ -1270,6 +1448,41 @@
   "f12p": "Gli SMS di aiuto, di posizione e SONO ARRIVATO includono il livello della batteria, così sai se il telefono sta per spegnersi.",
   "both": "Entrambe le app",
   "speak": "Entrambe le app parlano",
+  "nav_price": "Prezzi",
+  "pr_eb": "Prezzi",
+  "pr_h2": "Prezzi semplici. Nessuna sorpresa.",
+  "pr_lead": "Entrambe le app iniziano con una prova gratuita di 7 giorni. QUICKREACH e QUICKREACH KIDS costano uguale.",
+  "pr_m": "Mensile",
+  "pr_m_for": "Paghi mese per mese.",
+  "pr_m_price": "2,99 $",
+  "pr_per_m": "/ mese",
+  "pr_trial": "Prova gratuita di 7 giorni",
+  "pr_m_box": "Poi addebitato ogni mese",
+  "pr_c1": "Il Tasto chiamata e un SMS di aiuto con la tua posizione",
+  "pr_c2": "ID Salute",
+  "pr_c3": "Apple Watch e widget",
+  "pr_c4": "Impostazioni protette dal PIN",
+  "pr_c5": "8 lingue",
+  "pr_c6": "Niente pubblicità, account o tracciamento",
+  "pr_best": "Miglior prezzo",
+  "pr_y": "Annuale",
+  "pr_y_for": "Un solo pagamento all'anno.",
+  "pr_y_price": "30 $",
+  "pr_per_y": "/ anno",
+  "pr_y_box": "Circa 2,50 $ al mese. Risparmi 5,88 $ all'anno.",
+  "pr_plus": "Tutto del piano mensile, in più:",
+  "pr_y1": "Il prezzo mensile più basso",
+  "pr_y2": "Paghi una volta all'anno, non ogni mese",
+  "pr_g": "Chiamata di gruppo (Premium)",
+  "pr_g_tag": "Solo QUICKREACH",
+  "pr_g_for": "Raggiungi più persone care.",
+  "pr_g_price": "3,99 $",
+  "pr_once": "pagato una volta",
+  "pr_g_box": "Componente aggiuntivo facoltativo",
+  "pr_g_box2": "Si acquista nell'app. Resta tuo per sempre.",
+  "pr_g1": "Altri 5 contatti di riserva",
+  "pr_g2": "7 persone in tutto sul Tasto chiamata",
+  "pr_note": "Prezzi in dollari USA; possono variare in base al paese. Ogni app è un abbonamento separato. Puoi annullare quando vuoi nell'App Store o su Google Play. QUICKREACH KIDS non ha acquisti in-app.",
   "new_eb": "Ultime build",
   "new_lead": "I miglioramenti recenti di ogni app.",
   "priv_eb": "Privacy",
@@ -1411,6 +1624,41 @@
   "f12p": "Os SMS de ajuda, de localização e ESTOU BEM incluem o nível da bateria, para você saber se o celular está para desligar.",
   "both": "Os dois apps",
   "speak": "Os dois apps falam",
+  "nav_price": "Preços",
+  "pr_eb": "Preços",
+  "pr_h2": "Preços simples. Sem surpresas.",
+  "pr_lead": "Os dois apps começam com um teste grátis de 7 dias. QUICKREACH e QUICKREACH KIDS custam o mesmo.",
+  "pr_m": "Mensal",
+  "pr_m_for": "Pague mês a mês.",
+  "pr_m_price": "US$ 2,99",
+  "pr_per_m": "/ mês",
+  "pr_trial": "Teste grátis de 7 dias",
+  "pr_m_box": "Depois, cobrado todo mês",
+  "pr_c1": "O Botão de chamada e uma mensagem de ajuda com sua localização",
+  "pr_c2": "ID de Saúde",
+  "pr_c3": "Apple Watch e widgets",
+  "pr_c4": "Ajustes protegidos por PIN",
+  "pr_c5": "8 idiomas",
+  "pr_c6": "Sem anúncios, sem contas, sem rastreamento",
+  "pr_best": "Melhor preço",
+  "pr_y": "Anual",
+  "pr_y_for": "Um pagamento por ano.",
+  "pr_y_price": "US$ 30",
+  "pr_per_y": "/ ano",
+  "pr_y_box": "Cerca de US$ 2,50 por mês. Economize US$ 5,88 por ano.",
+  "pr_plus": "Tudo do plano mensal, e mais:",
+  "pr_y1": "O menor preço por mês",
+  "pr_y2": "Pague uma vez por ano, não todo mês",
+  "pr_g": "Chamada em grupo (Premium)",
+  "pr_g_tag": "Só QUICKREACH",
+  "pr_g_for": "Alcance mais pessoas queridas.",
+  "pr_g_price": "US$ 3,99",
+  "pr_once": "pago uma vez",
+  "pr_g_box": "Complemento opcional",
+  "pr_g_box2": "Compre no app. É seu para sempre.",
+  "pr_g1": "Mais 5 contatos de reserva",
+  "pr_g2": "7 pessoas no total no Botão de chamada",
+  "pr_note": "Preços em dólares americanos; podem variar conforme o país. Cada app é uma assinatura separada. Cancele quando quiser na App Store ou no Google Play. O QUICKREACH KIDS não tem compras no app.",
   "new_eb": "Últimas versões",
   "new_lead": "Melhorias recentes em cada app.",
   "priv_eb": "Privacidade",
@@ -1552,6 +1800,41 @@
   "f12p": "मदद, लोकेशन और 'मैं सुरक्षित हूँ' मैसेज में बैटरी का स्तर होता है, ताकि पता रहे कि फ़ोन बंद होने वाला तो नहीं।",
   "both": "दोनों ऐप्स",
   "speak": "दोनों ऐप्स बोलते हैं",
+  "nav_price": "कीमत",
+  "pr_eb": "कीमत",
+  "pr_h2": "आसान कीमत। कोई छिपा खर्च नहीं।",
+  "pr_lead": "दोनों ऐप्स 7 दिन के मुफ़्त ट्रायल से शुरू होते हैं। QUICKREACH और QUICKREACH KIDS की कीमत एक जैसी है।",
+  "pr_m": "मासिक",
+  "pr_m_for": "हर महीने भुगतान करें।",
+  "pr_m_price": "$2.99",
+  "pr_per_m": "/ माह",
+  "pr_trial": "7 दिन का मुफ़्त ट्रायल",
+  "pr_m_box": "उसके बाद हर महीने बिल",
+  "pr_c1": "कॉल बटन, और आपकी लोकेशन के साथ मदद का मैसेज",
+  "pr_c2": "हेल्थ ID",
+  "pr_c3": "Apple Watch और विजेट",
+  "pr_c4": "PIN से सुरक्षित सेटिंग्स",
+  "pr_c5": "8 भाषाएँ",
+  "pr_c6": "कोई विज्ञापन, अकाउंट या ट्रैकिंग नहीं",
+  "pr_best": "सबसे किफ़ायती",
+  "pr_y": "वार्षिक",
+  "pr_y_for": "साल में एक बार भुगतान।",
+  "pr_y_price": "$30",
+  "pr_per_y": "/ वर्ष",
+  "pr_y_box": "लगभग $2.50 प्रति माह। हर साल $5.88 बचाएँ।",
+  "pr_plus": "मासिक प्लान का सब कुछ, और साथ में:",
+  "pr_y1": "प्रति माह सबसे कम कीमत",
+  "pr_y2": "हर महीने नहीं, साल में एक बार भुगतान",
+  "pr_g": "ग्रुप कॉलिंग (प्रीमियम)",
+  "pr_g_tag": "सिर्फ़ QUICKREACH",
+  "pr_g_for": "अपने ज़्यादा लोगों तक पहुँचें।",
+  "pr_g_price": "$3.99",
+  "pr_once": "एक बार भुगतान",
+  "pr_g_box": "वैकल्पिक ऐड-ऑन",
+  "pr_g_box2": "ऐप में खरीदें। हमेशा के लिए आपका।",
+  "pr_g1": "5 और बैकअप संपर्क",
+  "pr_g2": "कॉल बटन पर कुल 7 लोग",
+  "pr_note": "कीमतें अमेरिकी डॉलर में हैं; देश के हिसाब से अलग हो सकती हैं। हर ऐप की अलग सदस्यता है। App Store या Google Play में कभी भी रद्द करें। QUICKREACH KIDS में कोई इन-ऐप खरीद नहीं है।",
   "new_eb": "नवीनतम बिल्ड",
   "new_lead": "हर ऐप में हाल के सुधार।",
   "priv_eb": "गोपनीयता",
@@ -1693,6 +1976,41 @@
   "f12p": "May antas ng baterya ang mga text para sa tulong, lokasyon at LIGTAS AKO, para alam mo kung malapit nang maubos ang telepono.",
   "both": "Parehong app",
   "speak": "Nagsasalita ang parehong app",
+  "nav_price": "Presyo",
+  "pr_eb": "Presyo",
+  "pr_h2": "Simpleng presyo. Walang sorpresa.",
+  "pr_lead": "May 7 araw na libreng trial ang parehong app. Pareho ang presyo ng QUICKREACH at QUICKREACH KIDS.",
+  "pr_m": "Buwanan",
+  "pr_m_for": "Magbayad kada buwan.",
+  "pr_m_price": "$2.99",
+  "pr_per_m": "/ buwan",
+  "pr_trial": "7 araw na libreng trial",
+  "pr_m_box": "Pagkatapos, sinisingil kada buwan",
+  "pr_c1": "Ang Call Button at help text na may lokasyon mo",
+  "pr_c2": "Health ID",
+  "pr_c3": "Apple Watch at mga widget",
+  "pr_c4": "Settings na may PIN",
+  "pr_c5": "8 wika",
+  "pr_c6": "Walang ad, account o tracking",
+  "pr_best": "Pinakasulit",
+  "pr_y": "Taunan",
+  "pr_y_for": "Isang bayad kada taon.",
+  "pr_y_price": "$30",
+  "pr_per_y": "/ taon",
+  "pr_y_box": "Mga $2.50 kada buwan. Makatipid ng $5.88 kada taon.",
+  "pr_plus": "Lahat ng nasa Buwanan, at:",
+  "pr_y1": "Pinakamababang presyo kada buwan",
+  "pr_y2": "Magbayad isang beses kada taon, hindi kada buwan",
+  "pr_g": "Group Calling (Premium)",
+  "pr_g_tag": "QUICKREACH lang",
+  "pr_g_for": "Maabot ang mas marami sa mga mahal mo.",
+  "pr_g_price": "$3.99",
+  "pr_once": "isang bayad lang",
+  "pr_g_box": "Opsyonal na add-on",
+  "pr_g_box2": "Bilhin sa app. Sa iyo na habambuhay.",
+  "pr_g1": "5 pang backup contact",
+  "pr_g2": "7 tao lahat sa Call Button",
+  "pr_note": "Ang mga presyo ay nasa US dollar; maaaring iba sa ibang bansa. Hiwalay na subscription ang bawat app. Puwedeng i-cancel anumang oras sa App Store o Google Play. Walang in-app purchase ang QUICKREACH KIDS.",
   "new_eb": "Pinakabagong build",
   "new_lead": "Mga bagong pagbabago sa bawat app.",
   "priv_eb": "Privacy",
